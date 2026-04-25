@@ -1,0 +1,117 @@
+Project type: python
+Flattened single root folder: yes
+Internal app port: 3000
+Host port: 3002
+Start command: python location.py
+
+===== Remove existing container =====
+$ docker rm -f mini-paas-toomuchcock
+STDOUT:
+mini-paas-toomuchcock
+
+STDERR:
+
+===== Docker build =====
+$ docker build -t 'mini-paas-toomuchcock' .
+STDOUT:
+STDERR:
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 230B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11
+#2 DONE 0.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/python:3.11@sha256:501da89b27cb16c97aabfe9181c976cd6be0324f5de7480e9888c1a4be7eff2d
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 139.18kB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] COPY . .
+#7 DONE 0.1s
+
+#8 [4/4] RUN if [ -f requirements.txt ]; then pip install --no-cache-dir -r requirements.txt; fi
+#8 6.690 Collecting flask (from -r requirements.txt (line 1))
+#8 6.815   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#8 6.912 Collecting flask-cors (from -r requirements.txt (line 2))
+#8 6.926   Downloading flask_cors-6.0.2-py3-none-any.whl.metadata (5.3 kB)
+#8 7.017 Collecting flask-sqlalchemy (from -r requirements.txt (line 3))
+#8 7.030   Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl.metadata (3.4 kB)
+#8 7.099 Collecting blinker>=1.9.0 (from flask->-r requirements.txt (line 1))
+#8 7.122   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#8 7.285 Collecting click>=8.1.3 (from flask->-r requirements.txt (line 1))
+#8 7.297   Downloading click-8.3.3-py3-none-any.whl.metadata (2.6 kB)
+#8 7.346 Collecting itsdangerous>=2.2.0 (from flask->-r requirements.txt (line 1))
+#8 7.358   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#8 7.518 Collecting jinja2>=3.1.2 (from flask->-r requirements.txt (line 1))
+#8 7.529   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#8 7.808 Collecting markupsafe>=2.1.1 (from flask->-r requirements.txt (line 1))
+#8 7.818   Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#8 7.970 Collecting werkzeug>=3.1.0 (from flask->-r requirements.txt (line 1))
+#8 7.982   Downloading werkzeug-3.1.8-py3-none-any.whl.metadata (4.0 kB)
+#8 9.566 Collecting sqlalchemy>=2.0.16 (from flask-sqlalchemy->-r requirements.txt (line 3))
+#8 9.579   Downloading sqlalchemy-2.0.49-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.5 kB)
+#8 10.35 Collecting greenlet>=1 (from sqlalchemy>=2.0.16->flask-sqlalchemy->-r requirements.txt (line 3))
+#8 10.36   Downloading greenlet-3.4.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.7 kB)
+#8 10.43 Collecting typing-extensions>=4.6.0 (from sqlalchemy>=2.0.16->flask-sqlalchemy->-r requirements.txt (line 3))
+#8 10.44   Downloading typing_extensions-4.15.0-py3-none-any.whl.metadata (3.3 kB)
+#8 10.49 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#8 10.54    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 9.5 MB/s eta 0:00:00
+#8 10.56 Downloading flask_cors-6.0.2-py3-none-any.whl (13 kB)
+#8 10.58 Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl (25 kB)
+#8 10.59 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#8 10.60 Downloading click-8.3.3-py3-none-any.whl (110 kB)
+#8 10.62    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 110.5/110.5 kB 18.7 MB/s eta 0:00:00
+#8 10.64 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#8 10.65 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#8 10.67    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 31.1 MB/s eta 0:00:00
+#8 10.68 Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#8 10.69 Downloading sqlalchemy-2.0.49-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.3 MB)
+#8 10.81    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 30.0 MB/s eta 0:00:00
+#8 10.84 Downloading werkzeug-3.1.8-py3-none-any.whl (226 kB)
+#8 10.88    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.5/226.5 kB 13.1 MB/s eta 0:00:00
+#8 10.90 Downloading greenlet-3.4.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (613 kB)
+#8 10.93    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 613.5/613.5 kB 27.4 MB/s eta 0:00:00
+#8 10.95 Downloading typing_extensions-4.15.0-py3-none-any.whl (44 kB)
+#8 10.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.6/44.6 kB 36.1 MB/s eta 0:00:00
+#8 11.51 Installing collected packages: typing-extensions, markupsafe, itsdangerous, greenlet, click, blinker, werkzeug, sqlalchemy, jinja2, flask, flask-sqlalchemy, flask-cors
+#8 16.79 Successfully installed blinker-1.9.0 click-8.3.3 flask-3.1.3 flask-cors-6.0.2 flask-sqlalchemy-3.1.1 greenlet-3.4.0 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.3 sqlalchemy-2.0.49 typing-extensions-4.15.0 werkzeug-3.1.8
+#8 16.79 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 17.00 
+#8 17.00 [notice] A new release of pip is available: 24.0 -> 26.0.1
+#8 17.00 [notice] To update, run: pip install --upgrade pip
+#8 DONE 17.8s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 2.1s done
+#9 writing image sha256:a3046c3fad26f9732c510e2c3d7a77278d2f3a0ed448fbfb38141d78a5492a2e done
+#9 naming to docker.io/library/mini-paas-toomuchcock done
+#9 DONE 2.1s
+
+
+===== Docker run =====
+$ docker run -d -p 3002:3000 -e PORT=3000 --name mini-paas-toomuchcock mini-paas-toomuchcock
+ERROR: Command failed: docker run -d -p 3002:3000 -e PORT=3000 --name mini-paas-toomuchcock mini-paas-toomuchcock
+docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint mini-paas-toomuchcock (65088f032f142de6aebc2dcc6696eb44572fd7b98afbaadaed6deae9fe3a9253): Bind for 0.0.0.0:3002 failed: port is already allocated
+
+Run 'docker run --help' for more information
+
+STDOUT:
+de35fae907a6b240a46a635baea4236cba1ab9ad50092a92ed890ded00dcdeb3
+
+STDERR:
+docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint mini-paas-toomuchcock (65088f032f142de6aebc2dcc6696eb44572fd7b98afbaadaed6deae9fe3a9253): Bind for 0.0.0.0:3002 failed: port is already allocated
+
+Run 'docker run --help' for more information

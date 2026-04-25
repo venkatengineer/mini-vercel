@@ -1,0 +1,117 @@
+Project type: python
+Flattened single root folder: yes
+Internal app port: 3000
+Host port: 3003
+Start command: python location.py
+
+===== Remove existing container =====
+$ docker rm -f mini-paas-sigmaboi
+STDOUT:
+STDERR:
+Error response from daemon: No such container: mini-paas-sigmaboi
+
+
+===== Docker build =====
+$ docker build -t 'mini-paas-sigmaboi' .
+STDOUT:
+STDERR:
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 230B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11
+#2 DONE 1.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/python:3.11@sha256:501da89b27cb16c97aabfe9181c976cd6be0324f5de7480e9888c1a4be7eff2d
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 139.22kB done
+#5 DONE 0.0s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] COPY . .
+#7 DONE 0.0s
+
+#8 [4/4] RUN if [ -f requirements.txt ]; then pip install --no-cache-dir -r requirements.txt; fi
+#8 5.142 Collecting flask (from -r requirements.txt (line 1))
+#8 5.262   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#8 5.353 Collecting flask-cors (from -r requirements.txt (line 2))
+#8 5.363   Downloading flask_cors-6.0.2-py3-none-any.whl.metadata (5.3 kB)
+#8 5.423 Collecting flask-sqlalchemy (from -r requirements.txt (line 3))
+#8 5.437   Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl.metadata (3.4 kB)
+#8 5.520 Collecting blinker>=1.9.0 (from flask->-r requirements.txt (line 1))
+#8 5.531   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#8 5.613 Collecting click>=8.1.3 (from flask->-r requirements.txt (line 1))
+#8 5.623   Downloading click-8.3.3-py3-none-any.whl.metadata (2.6 kB)
+#8 5.909 Collecting itsdangerous>=2.2.0 (from flask->-r requirements.txt (line 1))
+#8 5.918   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#8 5.979 Collecting jinja2>=3.1.2 (from flask->-r requirements.txt (line 1))
+#8 5.987   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#8 6.230 Collecting markupsafe>=2.1.1 (from flask->-r requirements.txt (line 1))
+#8 6.250   Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#8 6.445 Collecting werkzeug>=3.1.0 (from flask->-r requirements.txt (line 1))
+#8 6.454   Downloading werkzeug-3.1.8-py3-none-any.whl.metadata (4.0 kB)
+#8 8.007 Collecting sqlalchemy>=2.0.16 (from flask-sqlalchemy->-r requirements.txt (line 3))
+#8 8.015   Downloading sqlalchemy-2.0.49-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.5 kB)
+#8 8.668 Collecting greenlet>=1 (from sqlalchemy>=2.0.16->flask-sqlalchemy->-r requirements.txt (line 3))
+#8 8.678   Downloading greenlet-3.4.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.7 kB)
+#8 8.742 Collecting typing-extensions>=4.6.0 (from sqlalchemy>=2.0.16->flask-sqlalchemy->-r requirements.txt (line 3))
+#8 8.760   Downloading typing_extensions-4.15.0-py3-none-any.whl.metadata (3.3 kB)
+#8 8.875 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#8 8.888    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 36.4 MB/s eta 0:00:00
+#8 8.900 Downloading flask_cors-6.0.2-py3-none-any.whl (13 kB)
+#8 8.912 Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl (25 kB)
+#8 8.922 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#8 8.931 Downloading click-8.3.3-py3-none-any.whl (110 kB)
+#8 8.941    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 110.5/110.5 kB 37.8 MB/s eta 0:00:00
+#8 8.952 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#8 8.963 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#8 8.974    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 41.4 MB/s eta 0:00:00
+#8 8.983 Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#8 8.996 Downloading sqlalchemy-2.0.49-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.3 MB)
+#8 9.093    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 36.5 MB/s eta 0:00:00
+#8 9.103 Downloading werkzeug-3.1.8-py3-none-any.whl (226 kB)
+#8 9.112    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.5/226.5 kB 62.3 MB/s eta 0:00:00
+#8 9.123 Downloading greenlet-3.4.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (613 kB)
+#8 9.141    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 613.5/613.5 kB 49.7 MB/s eta 0:00:00
+#8 9.150 Downloading typing_extensions-4.15.0-py3-none-any.whl (44 kB)
+#8 9.157    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.6/44.6 kB 53.1 MB/s eta 0:00:00
+#8 9.459 Installing collected packages: typing-extensions, markupsafe, itsdangerous, greenlet, click, blinker, werkzeug, sqlalchemy, jinja2, flask, flask-sqlalchemy, flask-cors
+#8 14.26 Successfully installed blinker-1.9.0 click-8.3.3 flask-3.1.3 flask-cors-6.0.2 flask-sqlalchemy-3.1.1 greenlet-3.4.0 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.3 sqlalchemy-2.0.49 typing-extensions-4.15.0 werkzeug-3.1.8
+#8 14.26 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 14.50 
+#8 14.50 [notice] A new release of pip is available: 24.0 -> 26.0.1
+#8 14.50 [notice] To update, run: pip install --upgrade pip
+#8 DONE 15.1s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 2.0s done
+#9 writing image sha256:45eb09903ec7a54ff227b3ebdbaf6d5fdc8a510b3fc54fd226571cdbf86d225e done
+#9 naming to docker.io/library/mini-paas-sigmaboi done
+#9 DONE 2.0s
+
+
+===== Docker run =====
+$ docker run -d -p 3003:3000 -e PORT=3000 --name mini-paas-sigmaboi mini-paas-sigmaboi
+STDOUT:
+4838d8e0950b7e2cb4ffa816f8504b76eaefd3c43c40d1eb0ce453337a017133
+
+STDERR:
+
+===== Initial container logs =====
+$ docker logs --tail 200 mini-paas-sigmaboi
+STDOUT:
+STDERR:
+
+===== Error =====
+Error: EACCES: permission denied, open '/etc/nginx/mapping.conf'
